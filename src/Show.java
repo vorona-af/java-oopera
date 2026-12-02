@@ -1,9 +1,9 @@
 import java.util.ArrayList;
 
 public class Show {
-    private String title;
-    private int duration;
-    private Director director;
+    private final String title;
+    private final int duration;
+    private final Director director;
     private ArrayList<Actor> listOfActors = new ArrayList<>();
 
     public Show(String title, int duration, Director director) {
