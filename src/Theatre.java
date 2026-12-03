@@ -43,12 +43,18 @@ public class Theatre {
         ballet.printListOfActors();
 
         //Замените актёра в одном из спектаклей на актёра из другого спектакля
-        ballet.replaceActor(actor2, "Иванов");
+        System.out.println("Меняем Иванову на Иванова");
+        ballet.replaceActor(actor1, "Иванова");
+        System.out.println("Список актеров балета");
+        ballet.printListOfActors();
+
+        System.out.println("Меняем Иванова на Петрова");
+        ballet.replaceActor(actor1, "Иванов");
         System.out.println("Список актеров балета");
         ballet.printListOfActors();
 
         //Попробуйте заменить в другом спектакле несуществующего актёра
-        ballet.replaceActor(actor2, "Иванов");
+        ballet.replaceActor(actor2, "Иванова");
 
         //Для оперного и балетного спектакля выведите на экран текст либретто.
         System.out.println("Либретто для оперы");
@@ -56,6 +62,9 @@ public class Theatre {
 
         System.out.println("Либретто для балета");
         ballet.printLibrettoText();
+
+        System.out.println("Режисер для балета");
+        System.out.println(ballet.getDirector());
 
     }
 }

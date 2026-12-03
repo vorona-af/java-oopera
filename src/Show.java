@@ -12,15 +12,7 @@ public class Show {
         this.director = director;
     }
 
-    /*в ТЗ рекомендовали Распечатать информацию о режиссёре спектакля. Нам нужно описание объекта класса в виде строки,
-    поэтому есть смысл переопределить для этого метод toString, но если сделать так, то у разных объектов с одинаковым
-    режиссером будет одинаковый toString, что странно */
-    public Director getDirector() {
-        return director;
-    }
-
     public void printListOfActors() {
-        String listActors = "";
         for (Actor actor : listOfActors) {
             System.out.println(actor);
         }
@@ -35,20 +27,35 @@ public class Show {
     }
 
     public void replaceActor(Actor actor, String surNameNewActor) {
-        Actor newActor = findActorBySurname(surNameNewActor);
-        if (newActor != null) {
-            listOfActors.set(listOfActors.indexOf(actor), newActor);
+        ArrayList<Actor> foundActors = findActorsBySurname(surNameNewActor);
+        if (!listOfActors.contains(actor)) {
+
+            if (foundActors.size() == 1) {
+                //в спектакле ровно один актер с фамилией surNameNewActor
+                listOfActors.set(listOfActors.indexOf(foundActors.get(0)), actor);
+            } else if (foundActors.size() > 1) {
+                //в спектакле есть однофамильцы
+                System.out.println("Найдено более одного актера для замены, замена не выполнена");
+            } else {
+                //никого не нашли
+                System.out.println("Менять не есть кого");
+            }
         } else {
-            System.out.println("Менять не есть кого");
+            System.out.println("Такой актер уже есть в списке");
         }
     }
 
-    private Actor findActorBySurname(String surName) {
+    private ArrayList<Actor> findActorsBySurname(String surName) {
+        ArrayList<Actor> listActorsBySurname = new ArrayList<>();
         for (Actor actor : listOfActors) {
             if (actor.getSurname().equals(surName)) {
-                return actor;
+                listActorsBySurname.add(actor);
             }
         }
-        return null;
+        return listActorsBySurname;
+    }
+
+    public Director getDirector() {
+        return director;
     }
 }
